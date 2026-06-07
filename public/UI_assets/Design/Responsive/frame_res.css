@@ -1,22 +1,26 @@
 /* for tablets width = 800px */
 
 @media only screen and (max-width: 800px) {
-    
+
     .frame{
-        grid-template-columns:1fr;
+        display: block;
     }
-    
+
     /* left side */
-    
+
     .left_side{
         display:none;
     }
-    
-    
+
+
     /* right side */
 
+    .right_side{
+        left: 0;
+    }
+
     /* top */
-    
+
     .right_side_top{
         font-size: 18px;
     }

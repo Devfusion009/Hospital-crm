@@ -14,37 +14,37 @@ var incomeGHeader;
 
 function showSpecialtyDropdown() {
 
-    dropdownSpecialty = document.getElementById("dropdownSpecialty");
-    addNewSpecialty = document.getElementById("addNewSpecialty");
-    dropdownSpecialty.style.display = "grid";
-    addNewSpecialty.style.display = "none";
+    document.getElementById("dropdownSpecialty").style.display = "grid";
+    document.getElementById("addNewSpecialty").style.display = "none";
+    document.getElementById("specialty").disabled = false;
+    document.getElementById("specialtyText").disabled = true;
 
 }
 
 function showSpecialtyInput() {
 
-    dropdownSpecialty = document.getElementById("dropdownSpecialty");
-    addNewSpecialty = document.getElementById("addNewSpecialty");
-    dropdownSpecialty.style.display = "none";
-    addNewSpecialty.style.display = "grid";
+    document.getElementById("dropdownSpecialty").style.display = "none";
+    document.getElementById("addNewSpecialty").style.display = "grid";
+    document.getElementById("specialty").disabled = true;
+    document.getElementById("specialtyText").disabled = false;
 
 }
 
 function showDepartmentDropdown() {
 
-    dropdownDepartment = document.getElementById("dropdownDepartment");
-    addNewDepartment = document.getElementById("addNewDepartment");
-    dropdownDepartment.style.display = "grid";
-    addNewDepartment.style.display = "none";
+    document.getElementById("dropdownDepartment").style.display = "grid";
+    document.getElementById("addNewDepartment").style.display = "none";
+    document.getElementById("department").disabled = false;
+    document.getElementById("departmentText").disabled = true;
 
 }
 
 function showDepartmentInput() {
 
-    dropdownDepartment = document.getElementById("dropdownDepartment");
-    addNewDepartment = document.getElementById("addNewDepartment");
-    dropdownDepartment.style.display = "none";
-    addNewDepartment.style.display = "grid";
+    document.getElementById("dropdownDepartment").style.display = "none";
+    document.getElementById("addNewDepartment").style.display = "grid";
+    document.getElementById("department").disabled = true;
+    document.getElementById("departmentText").disabled = false;
 
 }
 

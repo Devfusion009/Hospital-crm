@@ -19,7 +19,7 @@ class operations extends Controller
 
 function set_up_home(Request $request){
 
-    date_default_timezone_set('Asia/Dhaka');
+    date_default_timezone_set('America/New_York');
     $date = date("Y-m-d");
     $request->session()->put('DATE_TODAY',$date);
 

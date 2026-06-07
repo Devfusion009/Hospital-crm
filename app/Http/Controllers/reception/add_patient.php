@@ -23,7 +23,7 @@ class add_patient extends Controller
 
         session(['PATIENT_TYPE' => 'new']);
 
-        date_default_timezone_set('Asia/Dhaka');
+        date_default_timezone_set('Asia/Kolkata');
         $date = date("Y-m-d");
         $request->session()->put('DATE_TODAY',$date);
 
@@ -90,7 +90,7 @@ class add_patient extends Controller
 
         $patient_type = $request->input('patient_type');
 
-        date_default_timezone_set('Asia/Dhaka');
+        date_default_timezone_set('Asia/Kolkata');
         $ap_type = $request->input('ap_type');
         $ap_date = $request->input('appoint_date');
         $timestamp = strtotime($ap_date);
@@ -721,7 +721,7 @@ class add_patient extends Controller
 
     function patient_data_entry_for_doctor_appointment(Request $request){
 
-        date_default_timezone_set('Asia/Dhaka');
+        date_default_timezone_set('Asia/Kolkata');
 
         $patient_type = $request->session()->get('PATIENT_TYPE');
 
@@ -987,38 +987,41 @@ class add_patient extends Controller
         ->where('R_ID',$r_id)
         ->sum('Bill');*/
 
+        $entry_date = str_replace('-', '', $date);
+
         $data['result']=DB::table('hospital_income_log')
-        ->where('Time_Stamp','like',$date.'%')
+        ->where('Entry_Date','like',$entry_date.'%')
         ->where('User_ID',$r_id)
         ->orderBy('Credit_Type','asc')
         ->get();
 
         $outdoor['doctor']=DB::table('patient_logs')
-        ->where('Time_Stamp','like',$date.'%')
+        ->where('Ap_Date','like',$date.'%')
         ->where('R_ID',$r_id)
         /*->where('Treatment_Status',0)*/
         ->orderBy('AI_ID','desc')
         ->get();
 
         $collection=DB::table('hospital_income_log')
-        ->where('Time_Stamp','like',$date.'%')
+        ->where('Entry_Date','like',$entry_date.'%')
         ->where('User_ID',$r_id)
         ->sum('Credit');
 
         $deduction=DB::table('hospital_income_log')
-        ->where('Time_Stamp','like',$date.'%')
+        ->where('Entry_Date','like',$entry_date.'%')
         ->where('User_ID',$r_id)
         ->sum('Debit');
 
         $outdoor_collection=DB::table('patient_logs')
-        ->where('Time_Stamp','like',$date.'%')
+        ->where('Ap_Date','like',$date.'%')
         ->where('R_ID',$r_id)
-        /*->where('Treatment_Status',0)*/
+        ->where('Payment_Status','Paid')
         ->sum('Final_Fee');
 
         $collection = $collection - $deduction;
         $collection = $collection + $outdoor_collection;
 
+        session(['DATE_TODAY' => $date]);
         session(['collection' => $collection]);
         
         # Returning to the view below.
@@ -1056,12 +1059,38 @@ function filter_summary(Request $request){
 
 }
 
-# End of function submit_basic_patient_info.                <-------#
+# End of function filter_summary.                           <-------#
                                                                     #
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-# Note: Hello, future me.
-# 
-# 
+
+
+    function mark_paid(Request $request){
+
+        $ai_id  = $request->input('ai_id');
+        $date   = $request->input('redirect_date');
+
+        $patient = DB::table('patient_logs')->where('AI_ID', $ai_id)->first();
+
+        if($patient && $patient->Payment_Status == 'Due'){
+            DB::table('patient_logs')
+                ->where('AI_ID', $ai_id)
+                ->update(['Payment_Status' => 'Paid']);
+
+            // Flash (one-request only) so the success toast shows once after the
+            // redirect and is auto-cleared — otherwise a persistent session key
+            // makes the toast re-appear on every patient_list load.
+            session()->flash('PAYMENT_MARKED', [
+                'patient_id' => $patient->P_ID,
+                'amount'     => $patient->Final_Fee,
+            ]);
+        }
+
+        return redirect('/reception/patient_list/' . $date);
+
+    }
+
+# End of function mark_paid.                                <-------#
+                                                                    #
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
 
@@ -1504,7 +1533,7 @@ function cancel_admission_after_bed_selection(Request $request){
 
 function patient_data_entry_for_admission(Request $request){
 
-    date_default_timezone_set('Asia/Dhaka');
+    date_default_timezone_set('Asia/Kolkata');
 
     if($request->session()->get('bed_selection_type')=='insert'){
 
@@ -1828,7 +1857,7 @@ function patient_data_entry_for_admission(Request $request){
 
 function appointment_cancellation_after(Request $request, $ai_id){
 
-    date_default_timezone_set('Asia/Dhaka');
+    date_default_timezone_set('Asia/Kolkata');
 
     # getting log data.
     $log_data=DB::table('patient_logs')
@@ -1897,7 +1926,7 @@ function appointment_cancellation_after(Request $request, $ai_id){
 
 function switch_bed(Request $request, $a_id){
 
-    date_default_timezone_set('Asia/Dhaka');
+    date_default_timezone_set('Asia/Kolkata');
 
     # getting log data.
     $log_data=DB::table('admission_logs')
@@ -2200,7 +2229,7 @@ function emergency_entry(Request $request){
 
 function dental_patient_info_entry(Request $request){
 
-    date_default_timezone_set('Asia/Dhaka');
+    date_default_timezone_set('Asia/Kolkata');
     $patient_type = $request->session()->get('PATIENT_TYPE');
 
     ########## FOR NEW PATIENTS ##########
@@ -3051,7 +3080,7 @@ function dental_due_payment_submission(Request $request){
 
 function pathology_patient_info_entry(Request $request){
 
-    date_default_timezone_set('Asia/Dhaka');
+    date_default_timezone_set('Asia/Kolkata');
     $patient_type = $request->session()->get('PATIENT_TYPE');
 
     ########## FOR NEW PATIENTS ##########
@@ -3986,7 +4015,7 @@ function physio_patient_info_entry(Request $request){
 
 function physio_log_create(Request $request){
 
-    date_default_timezone_set('Asia/Dhaka');
+    date_default_timezone_set('Asia/Kolkata');
     $patient_type = $request->session()->get('PATIENT_TYPE');
 
     ########## FOR NEW PATIENTS ##########

@@ -1,6 +1,6 @@
 @extends('hospital/frame/frame')
 
-@section('page_title','MCGH Portal')
+@section('page_title','PGH Portal')
 
 @section('page_type','Transaction Logs')
 

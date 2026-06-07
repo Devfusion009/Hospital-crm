@@ -1,6 +1,6 @@
 @extends('hospital/frame/frame')
 
-@section('page_title','MCGH Portal')
+@section('page_title','PGH Portal')
 
 @section('page_type','Reception (Appoint Time)')
 
@@ -93,7 +93,7 @@
                 
                     <p>{{Session::get('D_NAME')}}'s schedule.
 
-                    <input type="date" class="input" name="appoint_date" value="{{ Session::get('PATIENT_APPOINT_DATE') }}" required>
+                    <input type="date" class="input" name="appoint_date" value="{{ Session::get('PATIENT_APPOINT_DATE') }}" onchange="this.form.submit()" required>
                     
                     is 
 

@@ -1,6 +1,6 @@
 @extends('hospital/frame/frame')
 
-@section('page_title','MCGH Portal')
+@section('page_title','PGH Portal')
 
 @section('page_type','Transaction Logs')
 
@@ -218,6 +218,13 @@
     </li>
 
 </div>
+
+<li class="link_item">
+    <a href="{{url('/admin/specialties')}}" class="link">
+        <i class="link_icons fas fa-hospital-symbol"></i>
+        <span class="link_name"> Specialties </span>
+    </a>
+</li>
 
 <li class="link_item">
     <a href="{{url('/admin/show/services')}}" class="link">

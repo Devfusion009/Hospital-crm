@@ -65,7 +65,7 @@ function set_up_home(Request $request){
     session(['REST' => $rest]);
 
     # Date and day set up.
-    date_default_timezone_set('Asia/Dhaka');
+    date_default_timezone_set('America/New_York');
     $date = date("Y-m-d");
 
     $timestamp = strtotime($date);
@@ -1661,7 +1661,7 @@ function search_admitted(Request $request){
 
 function release_patient_details(Request $request, $a_id){
 
-    date_default_timezone_set('Asia/Dhaka');
+    date_default_timezone_set('America/New_York');
     session(['a_id' => $a_id]);
 
     # getting log data.

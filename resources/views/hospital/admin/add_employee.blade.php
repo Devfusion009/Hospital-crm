@@ -1,6 +1,6 @@
 @extends('hospital/frame/frame')
 
-@section('page_title','MCGH Portal')
+@section('page_title','PGH Portal')
 
 @section('page_type',"Employee Registration")
 
@@ -198,6 +198,13 @@
 </div>
 
 <li class="link_item">
+    <a href="{{url('/admin/specialties')}}" class="link">
+        <i class="link_icons fas fa-hospital-symbol"></i>
+        <span class="link_name"> Specialties </span>
+    </a>
+</li>
+
+<li class="link_item">
     <a href="{{url('/admin/show/services')}}" class="link">
         <i class="link_icons fas fa-stethoscope"></i>
         <span class="link_name"> Other Services </span>
@@ -319,12 +326,13 @@
                                 <div class="patient_form_element" id="dropdownSpecialty">
 
                                     <label for="specialty" class="label">Specialty</label>
-                                        
+
                                     <div class="patient_form_element_one_is_to_btn">
 
-                                        <select name="specialty" id="specialty" class="input">
+                                        <select name="specialty" id="specialty" class="input" onchange="loadDepartments(this.value)">
+                                            <option value="">-- Select Specialty --</option>
                                             @foreach($specialty as $list)
-                                            <option value="{{$list->Specialty}}">{{$list->Specialty}}</option>    
+                                            <option value="{{$list->Specialty}}">{{$list->Specialty}}</option>
                                             @endforeach
                                         </select>
 
@@ -336,11 +344,11 @@
 
                                 <div class="patient_form_element disNone" id="addNewSpecialty">
 
-                                    <label for="specialty" class="label">Specialty</label>
-                                        
+                                    <label for="specialty" class="label">Specialty (new)</label>
+
                                     <div class="patient_form_element_one_is_to_btn">
 
-                                        <input type="text" class="input" name="specialty">
+                                        <input type="text" class="input" name="specialty" id="specialtyText" placeholder="Type new specialty" disabled>
 
                                         <a href="#" onclick="showSpecialtyDropdown()" class="btn form_btn"><i class="fas fa-caret-down log_out_btn text_center"></i></a>
 
@@ -351,13 +359,11 @@
                                 <div class="patient_form_element" id="dropdownDepartment">
 
                                     <label for="department" class="label">Department</label>
-                                        
+
                                     <div class="patient_form_element_one_is_to_btn">
 
                                         <select name="department" id="department" class="input">
-                                            @foreach($department as $list)
-                                            <option value="{{$list->Department}}">{{$list->Department}}</option>    
-                                            @endforeach
+                                            <option value="">-- Select Specialty first --</option>
                                         </select>
 
                                         <a href="#" onclick="showDepartmentInput()" class="btn form_btn"><i class="fas fa-plus log_out_btn text_center"></i></a>
@@ -368,17 +374,46 @@
 
                                 <div class="patient_form_element disNone" id="addNewDepartment">
 
-                                    <label for="department" class="label">Department</label>
-                                        
+                                    <label for="department" class="label">Department (new)</label>
+
                                     <div class="patient_form_element_one_is_to_btn">
 
-                                        <input type="text" class="input" name="department">
+                                        <input type="text" class="input" name="department" id="departmentText" placeholder="Type new department" disabled>
 
                                         <a href="#" onclick="showDepartmentDropdown()" class="btn form_btn"><i class="fas fa-caret-down log_out_btn text_center"></i></a>
 
                                     </div>
 
                                 </div>
+
+                                <script>
+                                function loadDepartments(specialtyName) {
+                                    var deptSelect = document.getElementById('department');
+                                    if (!specialtyName) {
+                                        deptSelect.innerHTML = '<option value="">-- Select Specialty first --</option>';
+                                        return;
+                                    }
+                                    deptSelect.innerHTML = '<option>Loading...</option>';
+                                    fetch('/admin/api/departments/' + encodeURIComponent(specialtyName))
+                                        .then(function(r){ return r.json(); })
+                                        .then(function(data){
+                                            deptSelect.innerHTML = '';
+                                            if (data.length === 0) {
+                                                deptSelect.innerHTML = '<option value="">-- No departments for this specialty --</option>';
+                                            } else {
+                                                data.forEach(function(dept){
+                                                    var opt = document.createElement('option');
+                                                    opt.value = dept.Department;
+                                                    opt.textContent = dept.Department;
+                                                    deptSelect.appendChild(opt);
+                                                });
+                                            }
+                                        })
+                                        .catch(function(){
+                                            deptSelect.innerHTML = '<option value="">-- Error loading departments --</option>';
+                                        });
+                                }
+                                </script>
 
                             </div>
 

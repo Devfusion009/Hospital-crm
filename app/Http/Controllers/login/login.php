@@ -4,6 +4,7 @@ namespace App\Http\Controllers\login;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
 
 class login extends Controller
@@ -21,13 +22,13 @@ class login extends Controller
         $user_id=$request->input('user_id');
         $password=$request->input('password');
 
-        $result=DB::table('logins')->where('Emp_ID',$user_id)->where('Log_Password',$password)->get();
+        $result=DB::table('logins')->where('Emp_ID',$user_id)->first();
 
-        if(isset($result[0]->AI_ID)){
+        if(isset($result->AI_ID) && Hash::check($password, $result->Log_Password)){
 
-            if($result[0]->status==1){
+            if($result->status==1){
 
-                $token_array = explode('-',$user_id);
+                $token_array = explode('-', $user_id);
                 $token = current($token_array);
 
                 if($token=='R' || $token=='r'){
@@ -42,7 +43,7 @@ class login extends Controller
 
                     $request->session()->forget('ADMIN_SESSION_ID');
 
-                    $request->session()->put('REC_SESSION_ID',$result[0]->Emp_ID);
+                    $request->session()->put('REC_SESSION_ID',$result->Emp_ID);
 
                     return redirect('/reception/home/');
                 }
@@ -59,7 +60,7 @@ class login extends Controller
 
                     $request->session()->forget('ADMIN_SESSION_ID');
 
-                    $request->session()->put('DOC_SESSION_ID',$result[0]->Emp_ID);
+                    $request->session()->put('DOC_SESSION_ID',$result->Emp_ID);
 
                     return redirect('/doctor/home/');
                 }
@@ -76,7 +77,7 @@ class login extends Controller
 
                     $request->session()->forget('ADMIN_SESSION_ID');
 
-                    $request->session()->put('ACC_SESSION_ID',$result[0]->Emp_ID);
+                    $request->session()->put('ACC_SESSION_ID',$result->Emp_ID);
 
                     return redirect('/accounts/home/');
                 }
@@ -93,7 +94,7 @@ class login extends Controller
 
                     $request->session()->forget('ADMIN_SESSION_ID');
 
-                    $request->session()->put('OTO_SESSION_ID',$result[0]->Emp_ID);
+                    $request->session()->put('OTO_SESSION_ID',$result->Emp_ID);
 
                     return redirect('/ot/home/');
                 }
@@ -110,7 +111,7 @@ class login extends Controller
 
                     $request->session()->forget('ADMIN_SESSION_ID');
 
-                    $request->session()->put('NRS_SESSION_ID',$result[0]->Emp_ID);
+                    $request->session()->put('NRS_SESSION_ID',$result->Emp_ID);
 
                     return redirect('/nurse/home/');
                 }
@@ -127,7 +128,7 @@ class login extends Controller
 
                     $request->session()->forget('NRS_SESSION_ID');
 
-                    $request->session()->put('ADMIN_SESSION_ID',$result[0]->Emp_ID);
+                    $request->session()->put('ADMIN_SESSION_ID',$result->Emp_ID);
 
                     return redirect('/admin/home/');
                 }
@@ -176,15 +177,15 @@ class login extends Controller
 
         $result=DB::table('logins')->where('Emp_ID',$user_id)->first();
 
-        if($result->Log_Password == $old_pass){
+        if(Hash::check($old_pass, $result->Log_Password)){
 
             if($new_pass == $confirm_pass){
 
                 # Getting data from form.
                 $data=array(
 
-                    'Log_Password'=>$new_pass
-                    
+                    'Log_Password'=>Hash::make($new_pass)
+
                 );
 
                 DB::table('logins')->where('Emp_ID',$user_id)->update($data);
