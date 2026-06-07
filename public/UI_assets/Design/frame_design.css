@@ -1,7 +1,12 @@
+html, body {
+    overflow: hidden;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
 .frame{
-    display:grid;
-    grid-template-columns: 300px 4fr;
-    height: 100vh;
+    display: block;
 }
 
 /* left side */
@@ -11,7 +16,12 @@
 .left_side{
     background-color:#5C8D89/*rgb(70, 44, 141)*/;
     color:#fff;
-    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 100vh;
+    overflow-y: auto;
 }
 
 .left_side_top{
@@ -157,10 +167,14 @@
 /* right side */
 
 .right_side{
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: 50px 1fr;
-    position:relative;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 300px;
+    right: 0;
+    height: 100vh;
+    overflow: hidden;
 }
 
 /* top */
@@ -177,6 +191,7 @@
     position:relative;
     z-index: 2;
     box-shadow: 5px 10px 15px -10px #3b3838;
+    flex-shrink: 0;
 }
 
 .menu_btn{
@@ -249,6 +264,9 @@
 
 .right_side_middle{
     margin:16px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: scroll;
 }
 
 .content_container{

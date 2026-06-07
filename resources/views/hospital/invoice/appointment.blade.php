@@ -14,13 +14,12 @@
 }
 
 .header{
-  background-color:#f2f2f2/*#04AA6D;*/;
-  font-size: 15px;
+  background-color:#f2f2f2;
+  font-size: 13px;
   text-align: center;
   padding: 3px;
   color: #000;
   font-weight:bold;
- 
 }
 .main {
   border:px solid black;
@@ -28,16 +27,14 @@
   margin-top: 10px;
 }
 .m_invoic{
- 
   width:100%;
   margin-top:10px;
   text-align: center;
-  background-color: #f2f2f2/*#04AA6D;*/;
+  background-color: #f2f2f2;
   color: #000;
   font-size: 13px;
   padding: 3px;
   font-weight:bold;
- 
 }
 .Patient_Details_table{
    margin-top: 10px;
@@ -45,7 +42,6 @@
    font-size: 13px;
 }
 #doctor_table {
-  
   border-collapse: collapse;
   width: 100%;
   margin-top: 10px;
@@ -64,7 +60,7 @@
 #doctor_table tr:hover {background-color: #ddd;}
 
 #doctor_table th {
-  background-color: #f2f2f2/*#04AA6D;*/;
+  background-color: #f2f2f2;
   color: #000;
   font-size: 12px;
   letter-spacing:2px;
@@ -72,10 +68,9 @@
 .note_table{
   border: 1px solid black;
    width:100%;
-   
 }
 .note_table_text{
-  border: 1px solid black; 
+  border: 1px solid black;
  width: 15%;
  font-size: 12px;
 }
@@ -89,24 +84,25 @@
 <body class="invoice">
 
 
+
+
 <div>
 
   <!--Header start-->
 
   <table class="main" style="width:100%">
-            <div class="header">সেনাবাহিনীর তত্ত্বাবধানে পরিচালিত ,সর্ব সাধরনের জন্য উন্মুক্ত</div>
+            <div class="header">PGH PORTAL &mdash; MEDICAL MANAGEMENT SYSTEM</div>
             <tr>
               <td style="line-height: 1.5;">
-                  <div style="font-size:20px;">ময়নামতি ক্যান্টনম্যান্ট জেনারেল হসপিটাল</div>
-                  <div style="font-size:15px;">MAYNAMATI CANTONMENT GENERAL HOSPITAL</div>
-                  <div style="font-size:15px;">টিপরা বাজার,কুমিল্লা সেনানিবাস</div>
-                  <div style="font-size:15px ;">মোবাইল-০১৭৩০-০৮৭৯৪৯,মোবাইল-০১৭৩০-০৮৭৯৩৯ ,<br>ফোন ০৮১-৬০-৭,বর্ধিত-সামরিক ৩৫৩৬,বেসামরিক ৭২৭০৭</div>
-              </td> 
+                  <div style="font-size:20px; font-weight:bold;">PINNACLE GENERAL HOSPITAL</div>
+                  <div style="font-size:14px;">123 Demo Street, Demo City &mdash; 110001</div>
+                  <div style="font-size:13px;">Phone: +91-0000-000000 &nbsp;|&nbsp; Email: info@pghportal.demo</div>
+              </td>
             </tr>
   </table><!--Header end-->
 
   <table class="m_invoic">
-    
+
           <tr>
             <td>MEDICAL INVOICE (Patient Copy)</td>
           </tr>
@@ -115,8 +111,8 @@
 
   <!--rc_receptionid_date table start-->
 
-  <table style="width:100%;margin-top: 5px;font-size: 12PX;"> 
-    
+  <table style="width:100%;margin-top: 5px;font-size: 12PX;">
+
           <tr>
                     <td style="width:25%">RC: {{Session::get('randomCode')}} </td>
                     <td style="width:50%">Receptionist:  {{Session::get('R_NAME')}} ({{Session::get('rId')}}) </td>
@@ -152,13 +148,13 @@
             <td >Phone:  {{Session::get('cellNum')}}</td>
             <td>Appointment Time: {{Session::get('apTime')}}</td>
         </tr>
-    
+
   </table> <!--Patient Details end-->
 
   <!--Serial table start-->
 
-  <table style="width:100%;margin-top:5px;font-size:13px;"> 
-        <tr> 
+  <table style="width:100%;margin-top:5px;font-size:13px;">
+        <tr>
           <td> Serial No: {{Session::get('token')}}</td>
         </tr>
   </table><!--Serial table end-->
@@ -169,24 +165,16 @@
           <tr>
                 <th>#</th>
                 <th >Doctor name</th>
-                <th >Fee</th>
+                <th >Fee (&#8377;)</th>
                 <th >Discount</th>
-                <th >Payable amount</th>
+                <th >Payable amount (&#8377;)</th>
           </tr>
           <tr>
                 <td>1</td>
                 <td>{{Session::get('dName')}}</td>
-                <td>{{Session::get('basicFee')}}</td>
+                <td>&#8377; {{Session::get('basicFee')}}</td>
                 <td>{{Session::get('discount')}}</td>
-                <td>{{Session::get('finalFee')}}</td>
-          </tr>
-          
-          <tr>
-                <td><p></p></td>
-                <td><p></p></td>
-                <td><p></p></td>
-                <td><p></p></td>
-                <td><p></p></td>
+                <td>&#8377; {{Session::get('finalFee')}}</td>
           </tr>
 
           <tr>
@@ -204,7 +192,15 @@
                 <td><p></p></td>
                 <td><p></p></td>
           </tr>
-          
+
+          <tr>
+                <td><p></p></td>
+                <td><p></p></td>
+                <td><p></p></td>
+                <td><p></p></td>
+                <td><p></p></td>
+          </tr>
+
   </table><!--doctor_table end-->
 
   <!--note_table Start-->
@@ -213,22 +209,21 @@
           <tr>
               <td rowspan="2"><b>Note:</b></td>
               <td class="note_table_text" style="text-align:center;">Received:</td>
-              <td class="note_table_text" style="text-align:center;">{{Session::get('received')}}tk</td>
-            
+              <td class="note_table_text" style="text-align:center;">&#8377; {{Session::get('received')}}</td>
+
           </tr>
-          
+
           <tr>
               <td class="note_table_text" style="text-align:center;">Change:</td>
-              <td class="note_table_text" style="text-align:center;">{{Session::get('changes')}}tk</td>
+              <td class="note_table_text" style="text-align:center;">&#8377; {{Session::get('changes')}}</td>
           </tr>
 
   </table> <!--note_table end-->
 
   <!--thank_yu section start-->
 
+  <table class="m_invoic" style="margin-top: 30px;">
 
-  <table class="m_invoic"style="margin-top: 30px;">
-    
           <tr>
               <td>THANK YOU</td>
           </tr>
@@ -250,19 +245,18 @@
   <!--Header start-->
 
   <table class="main" style="width:100%">
-            <div class="header">সেনাবাহিনীর তত্ত্বাবধানে পরিচালিত ,সর্ব সাধরনের জন্য উন্মুক্ত</div>
+            <div class="header">PGH PORTAL &mdash; MEDICAL MANAGEMENT SYSTEM</div>
             <tr>
               <td style="line-height: 1.5;">
-                  <div style="font-size:20px;">ময়নামতি ক্যান্টনম্যান্ট জেনারেল হসপিটাল</div>
-                  <div style="font-size:15px;">MAYNAMATI CANTOMENT GENERAL HOSPITAL</div>
-                  <div style="font-size:15px;">টিপরা বাজার,কুমিল্লা সেনানিবাস</div>
-                  <div style="font-size:15px ;">মোবাইল-০১৭৩০-০৮৭৯৪৯,মোবাইল-০১৭৩০-০৮৭৯৩৯ ,<br>ফোন ০৮১-৬০-৭,বর্ধিত-সামরিক ৩৫৩৬,বেসামরিক ৭২৭০৭</div>
-              </td> 
+                  <div style="font-size:20px; font-weight:bold;">PINNACLE GENERAL HOSPITAL</div>
+                  <div style="font-size:14px;">123 Demo Street, Demo City &mdash; 110001</div>
+                  <div style="font-size:13px;">Phone: +91-0000-000000 &nbsp;|&nbsp; Email: info@pghportal.demo</div>
+              </td>
             </tr>
   </table><!--Header end-->
 
   <table class="m_invoic">
-    
+
           <tr>
             <td>MEDICAL INVOICE (Doctor Copy)</td>
           </tr>
@@ -271,8 +265,8 @@
 
   <!--rc_receptionid_date table start-->
 
-  <table style="width:100%;margin-top: 5px;font-size: 12PX;"> 
-    
+  <table style="width:100%;margin-top: 5px;font-size: 12PX;">
+
           <tr>
                     <td style="width:25%">RC: {{Session::get('randomCode')}} </td>
                     <td style="width:50%">Receptionist:  {{Session::get('R_NAME')}} ({{Session::get('rId')}}) </td>
@@ -308,13 +302,13 @@
             <td >Phone:  {{Session::get('cellNum')}}</td>
             <td>Appointment Time: {{Session::get('apTime')}}</td>
         </tr>
-    
+
   </table> <!--Patient Details end-->
 
   <!--Serial table start-->
 
-  <table style="width:100%;margin-top:5px;font-size:13px;"> 
-        <tr> 
+  <table style="width:100%;margin-top:5px;font-size:13px;">
+        <tr>
           <td> Serial No: {{Session::get('token')}}</td>
         </tr>
   </table><!--Serial table end-->
@@ -325,24 +319,16 @@
           <tr>
                 <th>#</th>
                 <th >Doctor name</th>
-                <th >Fee</th>
+                <th >Fee (&#8377;)</th>
                 <th >Discount</th>
-                <th >Payable amount</th>
+                <th >Payable amount (&#8377;)</th>
           </tr>
           <tr>
                 <td>1</td>
                 <td>{{Session::get('dName')}}</td>
-                <td>{{Session::get('basicFee')}}</td>
+                <td>&#8377; {{Session::get('basicFee')}}</td>
                 <td>{{Session::get('discount')}}</td>
-                <td>{{Session::get('finalFee')}}</td>
-          </tr>
-          
-          <tr>
-                <td><p></p></td>
-                <td><p></p></td>
-                <td><p></p></td>
-                <td><p></p></td>
-                <td><p></p></td>
+                <td>&#8377; {{Session::get('finalFee')}}</td>
           </tr>
 
           <tr>
@@ -360,7 +346,15 @@
                 <td><p></p></td>
                 <td><p></p></td>
           </tr>
-          
+
+          <tr>
+                <td><p></p></td>
+                <td><p></p></td>
+                <td><p></p></td>
+                <td><p></p></td>
+                <td><p></p></td>
+          </tr>
+
   </table><!--doctor_table end-->
 
   <!--note_table Start-->
@@ -369,22 +363,21 @@
           <tr>
               <td rowspan="2"><b>Note:</b></td>
               <td class="note_table_text" style="text-align:center;">Received:</td>
-              <td class="note_table_text" style="text-align:center;">{{Session::get('received')}}tk</td>
-            
+              <td class="note_table_text" style="text-align:center;">&#8377; {{Session::get('received')}}</td>
+
           </tr>
-          
+
           <tr>
               <td class="note_table_text" style="text-align:center;">Change:</td>
-              <td class="note_table_text" style="text-align:center;">{{Session::get('changes')}}tk</td>
+              <td class="note_table_text" style="text-align:center;">&#8377; {{Session::get('changes')}}</td>
           </tr>
 
   </table> <!--note_table end-->
 
   <!--thank_yu section start-->
 
+  <table class="m_invoic" style="margin-top: 30px;">
 
-  <table class="m_invoic"style="margin-top: 30px;">
-    
           <tr>
               <td>THANK YOU</td>
           </tr>
@@ -406,19 +399,18 @@
   <!--Header start-->
 
   <table class="main" style="width:100%">
-            <div class="header">সেনাবাহিনীর তত্ত্বাবধানে পরিচালিত ,সর্ব সাধরনের জন্য উন্মুক্ত</div>
+            <div class="header">PGH PORTAL &mdash; MEDICAL MANAGEMENT SYSTEM</div>
             <tr>
               <td style="line-height: 1.5;">
-                  <div style="font-size:20px;">ময়নামতি ক্যান্টনম্যান্ট জেনারেল হসপিটাল</div>
-                  <div style="font-size:15px;">MAYNAMATI CANTOMENT GENERAL HOSPITAL</div>
-                  <div style="font-size:15px;">টিপরা বাজার,কুমিল্লা সেনানিবাস</div>
-                  <div style="font-size:15px ;">মোবাইল-০১৭৩০-০৮৭৯৪৯,মোবাইল-০১৭৩০-০৮৭৯৩৯ ,<br>ফোন ০৮১-৬০-৭,বর্ধিত-সামরিক ৩৫৩৬,বেসামরিক ৭২৭০৭</div>
-              </td> 
+                  <div style="font-size:20px; font-weight:bold;">PINNACLE GENERAL HOSPITAL</div>
+                  <div style="font-size:14px;">123 Demo Street, Demo City &mdash; 110001</div>
+                  <div style="font-size:13px;">Phone: +91-0000-000000 &nbsp;|&nbsp; Email: info@pghportal.demo</div>
+              </td>
             </tr>
   </table><!--Header end-->
 
   <table class="m_invoic">
-    
+
           <tr>
             <td>MEDICAL INVOICE (Office Copy)</td>
           </tr>
@@ -427,8 +419,8 @@
 
   <!--rc_receptionid_date table start-->
 
-  <table style="width:100%;margin-top: 5px;font-size: 12PX;"> 
-    
+  <table style="width:100%;margin-top: 5px;font-size: 12PX;">
+
           <tr>
                     <td style="width:25%">RC: {{Session::get('randomCode')}} </td>
                     <td style="width:50%">Receptionist:  {{Session::get('R_NAME')}} ({{Session::get('rId')}}) </td>
@@ -464,13 +456,13 @@
             <td >Phone:  {{Session::get('cellNum')}}</td>
             <td>Appointment Time: {{Session::get('apTime')}}</td>
         </tr>
-    
+
   </table> <!--Patient Details end-->
 
   <!--Serial table start-->
 
-  <table style="width:100%;margin-top:5px;font-size:13px;"> 
-        <tr> 
+  <table style="width:100%;margin-top:5px;font-size:13px;">
+        <tr>
           <td> Serial No: {{Session::get('token')}}</td>
         </tr>
   </table><!--Serial table end-->
@@ -481,24 +473,16 @@
           <tr>
                 <th>#</th>
                 <th >Doctor name</th>
-                <th >Fee</th>
+                <th >Fee (&#8377;)</th>
                 <th >Discount</th>
-                <th >Payable amount</th>
+                <th >Payable amount (&#8377;)</th>
           </tr>
           <tr>
                 <td>1</td>
                 <td>{{Session::get('dName')}}</td>
-                <td>{{Session::get('basicFee')}}</td>
+                <td>&#8377; {{Session::get('basicFee')}}</td>
                 <td>{{Session::get('discount')}}</td>
-                <td>{{Session::get('finalFee')}}</td>
-          </tr>
-          
-          <tr>
-                <td><p></p></td>
-                <td><p></p></td>
-                <td><p></p></td>
-                <td><p></p></td>
-                <td><p></p></td>
+                <td>&#8377; {{Session::get('finalFee')}}</td>
           </tr>
 
           <tr>
@@ -516,7 +500,15 @@
                 <td><p></p></td>
                 <td><p></p></td>
           </tr>
-          
+
+          <tr>
+                <td><p></p></td>
+                <td><p></p></td>
+                <td><p></p></td>
+                <td><p></p></td>
+                <td><p></p></td>
+          </tr>
+
   </table><!--doctor_table end-->
 
   <!--note_table Start-->
@@ -525,22 +517,21 @@
           <tr>
               <td rowspan="2"><b>Note:</b></td>
               <td class="note_table_text" style="text-align:center;">Received:</td>
-              <td class="note_table_text" style="text-align:center;">{{Session::get('received')}}tk</td>
-            
+              <td class="note_table_text" style="text-align:center;">&#8377; {{Session::get('received')}}</td>
+
           </tr>
-          
+
           <tr>
               <td class="note_table_text" style="text-align:center;">Change:</td>
-              <td class="note_table_text" style="text-align:center;">{{Session::get('changes')}}tk</td>
+              <td class="note_table_text" style="text-align:center;">&#8377; {{Session::get('changes')}}</td>
           </tr>
 
   </table> <!--note_table end-->
 
   <!--thank_yu section start-->
 
+  <table class="m_invoic" style="margin-top: 30px;">
 
-  <table class="m_invoic"style="margin-top: 30px;">
-    
           <tr>
               <td>THANK YOU</td>
           </tr>

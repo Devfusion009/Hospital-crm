@@ -88,7 +88,7 @@
 						ময়নামতি ক্যান্টনমেন্ট জেনারেল হাসপাতাল
 					</p>
 					<p style="font-size: 28px; margin: 0px">
-						MAYNAMATI CANTONMENT GENERAL HOSPITAL
+						PINNACLE GENERAL HOSPITAL
 					</p>
 					<p style="font-size: 25px; margin: 0px">
 						টিপরা বাজার,কুমিল্লা সেনানিবাস

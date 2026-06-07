@@ -24,7 +24,7 @@ class invoice extends Controller
 
 function invoice_list_appointment(Request $request){
 
-    date_default_timezone_set('Asia/Dhaka');
+    date_default_timezone_set('Asia/Kolkata');
     $date = date("Y-m-d");
     $request->session()->put('DATE_TODAY',$date);
 
@@ -83,7 +83,7 @@ function invoice_list_appointment(Request $request){
 
 function invoice_list_admission(Request $request){
 
-    date_default_timezone_set('Asia/Dhaka');
+    date_default_timezone_set('Asia/Kolkata');
     $date = date("Y-m-d");
     $request->session()->put('DATE_TODAY',$date);
 
@@ -140,7 +140,7 @@ function invoice_list_admission(Request $request){
 
 function invoice_list_dental(Request $request){
 
-    date_default_timezone_set('Asia/Dhaka');
+    date_default_timezone_set('Asia/Kolkata');
     $date = date("Y-m-d");
     $request->session()->put('DATE_TODAY',$date);
     $one_week = date('Y-m-d', strtotime($date. ' - 7 days'));
@@ -196,7 +196,7 @@ function invoice_list_dental(Request $request){
 
 function invoice_list_pathology(Request $request){
 
-    date_default_timezone_set('Asia/Dhaka');
+    date_default_timezone_set('Asia/Kolkata');
     $date = date("Y-m-d");
     $request->session()->put('DATE_TODAY',$date);
     $one_week = date('Y-m-d', strtotime($date. ' - 7 days'));
@@ -250,7 +250,7 @@ function invoice_list_pathology(Request $request){
 
 function invoice_list_physio(Request $request){
 
-    date_default_timezone_set('Asia/Dhaka');
+    date_default_timezone_set('Asia/Kolkata');
     $date = date("Y-m-d");
     $request->session()->put('DATE_TODAY',$date);
     $one_week = date('Y-m-d', strtotime($date. ' - 7 days'));
@@ -305,7 +305,7 @@ function invoice_list_physio(Request $request){
 
 function invoice_list_er(Request $request){
 
-    date_default_timezone_set('Asia/Dhaka');
+    date_default_timezone_set('Asia/Kolkata');
     $date = date("Y-m-d");
     $request->session()->put('DATE_TODAY',$date);
     $one_week = date('Y-m-d', strtotime($date. ' - 7 days'));
@@ -1195,7 +1195,7 @@ function collect_er_invoice_data(Request $request, $ai_id){
 
 function invoice_list_ot(Request $request){
 
-    date_default_timezone_set('Asia/Dhaka');
+    date_default_timezone_set('Asia/Kolkata');
     $date = date("Y-m-d");
     $request->session()->put('DATE_TODAY',$date);
     
@@ -1309,7 +1309,7 @@ function collect_ot_bill_invoice_data(Request $request, $o_id){
 
 function invoice_list_account(Request $request){
 
-    date_default_timezone_set('Asia/Dhaka');
+    date_default_timezone_set('Asia/Kolkata');
     $date = date("Y-m-d");
     $request->session()->put('DATE_TODAY',$date);
 

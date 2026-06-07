@@ -127,7 +127,7 @@ h3{
             <tr>
                 <td style="line-height: 1.5;">
                     <div style="font-size:30px;">ময়নামতি ক্যান্টনম্যান্ট জেনারেল হসপিটাল</div>
-                    <div style="font-size:22px;">MAYNAMATI CANTONMENT GENERAL HOSPITAL</div>
+                    <div style="font-size:22px;">PINNACLE GENERAL HOSPITAL</div>
                     <div style="font-size:20px;">টিপরা বাজার,কুমিল্লা সেনানিবাস</div>
                     <div style="font-size:15px ;">মোবাইল-০১৭৩০-০৮৭৯৪৯,মোবাইল-০১৭৩০-০৮৭৯৩৯, ফোন ০৮১-৬০-৭,বর্ধিত-সামরিক ৩৫৩৬,বেসামরিক ৭২৭০৭</div>
                 </td> 

@@ -65,7 +65,7 @@ function set_up_home(Request $request){
     session(['modal' => 'off']);
 
     # Date and day set up.
-    date_default_timezone_set('Asia/Dhaka');
+    date_default_timezone_set('America/New_York');
     $date = date("Y-m-d");
     $year = date("Y");
 
@@ -300,7 +300,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Credit');
 
-    $credit_jan_per = ($credit_jan*100)/$credit_yearly;
+    $credit_jan_per = ($credit_jan*100)/max(1,$credit_yearly);
     $credit_jan_per_10 = (($credit_jan_per*10)/100)%10;
 
     $request->session()->put('credit_jan',$credit_jan);
@@ -314,7 +314,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Credit');
 
-    $credit_feb_per = ($credit_feb*100)/$credit_yearly;
+    $credit_feb_per = ($credit_feb*100)/max(1,$credit_yearly);
     $credit_feb_per_10 = (($credit_feb_per*10)/100)%10;
 
     $request->session()->put('credit_feb',$credit_feb);
@@ -328,7 +328,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Credit');
 
-    $credit_mar_per = ($credit_mar*100)/$credit_yearly;
+    $credit_mar_per = ($credit_mar*100)/max(1,$credit_yearly);
     $credit_mar_per_10 = (($credit_mar_per*10)/100)%10;
 
     $request->session()->put('credit_mar',$credit_mar);
@@ -342,7 +342,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Credit');
 
-    $credit_apr_per = ($credit_apr*100)/$credit_yearly;
+    $credit_apr_per = ($credit_apr*100)/max(1,$credit_yearly);
     $credit_apr_per_10 = (($credit_apr_per*10)/100)%10;
 
     $request->session()->put('credit_apr',$credit_apr);
@@ -356,7 +356,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Credit');
 
-    $credit_may_per = ($credit_may*100)/$credit_yearly;
+    $credit_may_per = ($credit_may*100)/max(1,$credit_yearly);
     $credit_may_per_10 = (($credit_may_per*10)/100)%10;
 
     $request->session()->put('credit_may',$credit_may);
@@ -370,7 +370,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Credit');
 
-    $credit_jun_per = ($credit_jun*100)/$credit_yearly;
+    $credit_jun_per = ($credit_jun*100)/max(1,$credit_yearly);
     $credit_jun_per_10 = (($credit_jun_per*10)/100)%10;
 
     $request->session()->put('credit_jun',$credit_jun);
@@ -384,7 +384,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Credit');
 
-    $credit_jul_per = ($credit_jul*100)/$credit_yearly;
+    $credit_jul_per = ($credit_jul*100)/max(1,$credit_yearly);
     $credit_jul_per_10 = (($credit_jul_per*10)/100)%10;
 
     $request->session()->put('credit_jul',$credit_jul);
@@ -398,7 +398,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Credit');
 
-    $credit_aug_per = ($credit_aug*100)/$credit_yearly;
+    $credit_aug_per = ($credit_aug*100)/max(1,$credit_yearly);
     $credit_aug_per_10 = (($credit_aug_per*10)/100)%10;
 
     $request->session()->put('credit_aug',$credit_aug);
@@ -412,7 +412,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Credit');
 
-    $credit_sep_per = ($credit_sep*100)/$credit_yearly;
+    $credit_sep_per = ($credit_sep*100)/max(1,$credit_yearly);
     $credit_sep_per_10 = (($credit_sep_per*10)/100)%10;
 
     $request->session()->put('credit_sep',$credit_sep);
@@ -426,7 +426,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Credit');
 
-    $credit_oct_per = ($credit_oct*100)/$credit_yearly;
+    $credit_oct_per = ($credit_oct*100)/max(1,$credit_yearly);
     $credit_oct_per_10 = (($credit_oct_per*10)/100)%10;
 
     $request->session()->put('credit_oct',$credit_oct);
@@ -440,7 +440,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Credit');
 
-    $credit_nov_per = ($credit_nov*100)/$credit_yearly;
+    $credit_nov_per = ($credit_nov*100)/max(1,$credit_yearly);
     $credit_nov_per_10 = (($credit_nov_per*10)/100)%10;
 
     $request->session()->put('credit_nov',$credit_nov);
@@ -454,7 +454,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Credit');
 
-    $credit_dec_per = ($credit_dec*100)/$credit_yearly;
+    $credit_dec_per = ($credit_dec*100)/max(1,$credit_yearly);
     $credit_dec_per_10 = (($credit_dec_per*10)/100)%10;
 
     $request->session()->put('credit_dec',$credit_dec);
@@ -479,7 +479,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Debit');
 
-    $debit_jan_per = ($debit_jan*100)/$debit_yearly;
+    $debit_jan_per = ($debit_jan*100)/max(1,$debit_yearly);
     $debit_jan_per_10 = (($debit_jan_per*10)/100)%10;
 
     $request->session()->put('debit_jan',$debit_jan);
@@ -493,7 +493,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Debit');
 
-    $debit_feb_per = ($debit_feb*100)/$debit_yearly;
+    $debit_feb_per = ($debit_feb*100)/max(1,$debit_yearly);
     $debit_feb_per_10 = (($debit_feb_per*10)/100)%10;
 
     $request->session()->put('debit_feb',$debit_feb);
@@ -507,7 +507,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Debit');
 
-    $debit_mar_per = ($debit_mar*100)/$debit_yearly;
+    $debit_mar_per = ($debit_mar*100)/max(1,$debit_yearly);
     $debit_mar_per_10 = (($debit_mar_per*10)/100)%10;
 
     $request->session()->put('debit_mar',$debit_mar);
@@ -521,7 +521,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Debit');
 
-    $debit_apr_per = ($debit_apr*100)/$debit_yearly;
+    $debit_apr_per = ($debit_apr*100)/max(1,$debit_yearly);
     $debit_apr_per_10 = (($debit_apr_per*10)/100)%10;
 
     $request->session()->put('debit_apr',$debit_apr);
@@ -535,7 +535,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Debit');
 
-    $debit_may_per = ($debit_may*100)/$debit_yearly;
+    $debit_may_per = ($debit_may*100)/max(1,$debit_yearly);
     $debit_may_per_10 = (($debit_may_per*10)/100)%10;
 
     $request->session()->put('debit_may',$debit_may);
@@ -549,7 +549,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Debit');
 
-    $debit_jun_per = ($debit_jun*100)/$debit_yearly;
+    $debit_jun_per = ($debit_jun*100)/max(1,$debit_yearly);
     $debit_jun_per_10 = (($debit_jun_per*10)/100)%10;
 
     $request->session()->put('debit_jun',$debit_jun);
@@ -563,7 +563,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Debit');
 
-    $debit_jul_per = ($debit_jul*100)/$debit_yearly;
+    $debit_jul_per = ($debit_jul*100)/max(1,$debit_yearly);
     $debit_jul_per_10 = (($debit_jul_per*10)/100)%10;
 
     $request->session()->put('debit_jul',$debit_jul);
@@ -577,7 +577,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Debit');
 
-    $debit_aug_per = ($debit_aug*100)/$debit_yearly;
+    $debit_aug_per = ($debit_aug*100)/max(1,$debit_yearly);
     $debit_aug_per_10 = (($debit_aug_per*10)/100)%10;
 
     $request->session()->put('debit_aug',$debit_aug);
@@ -591,7 +591,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Debit');
 
-    $debit_sep_per = ($debit_sep*100)/$debit_yearly;
+    $debit_sep_per = ($debit_sep*100)/max(1,$debit_yearly);
     $debit_sep_per_10 = (($debit_sep_per*10)/100)%10;
 
     $request->session()->put('debit_sep',$debit_sep);
@@ -605,7 +605,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Debit');
 
-    $debit_oct_per = ($debit_oct*100)/$debit_yearly;
+    $debit_oct_per = ($debit_oct*100)/max(1,$debit_yearly);
     $debit_oct_per_10 = (($debit_oct_per*10)/100)%10;
 
     $request->session()->put('debit_oct',$debit_oct);
@@ -619,7 +619,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Debit');
 
-    $debit_nov_per = ($debit_nov*100)/$debit_yearly;
+    $debit_nov_per = ($debit_nov*100)/max(1,$debit_yearly);
     $debit_nov_per_10 = (($debit_nov_per*10)/100)%10;
 
     $request->session()->put('debit_nov',$debit_nov);
@@ -633,7 +633,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Debit');
 
-    $debit_dec_per = ($debit_dec*100)/$debit_yearly;
+    $debit_dec_per = ($debit_dec*100)/max(1,$debit_yearly);
     $debit_dec_per_10 = (($debit_dec_per*10)/100)%10;
 
     $request->session()->put('debit_dec',$debit_dec);
@@ -658,7 +658,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Total_Income');
 
-    $total_income_jan_per = ($total_income_jan*100)/$total_income_yearly;
+    $total_income_jan_per = ($total_income_jan*100)/max(1,$total_income_yearly);
     $total_income_jan_per_10 = (($total_income_jan_per*10)/100)%10;
 
     $request->session()->put('total_income_jan',$total_income_jan);
@@ -672,7 +672,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Total_Income');
 
-    $total_income_feb_per = ($total_income_feb*100)/$total_income_yearly;
+    $total_income_feb_per = ($total_income_feb*100)/max(1,$total_income_yearly);
     $total_income_feb_per_10 = (($total_income_feb_per*10)/100)%10;
 
     $request->session()->put('total_income_feb',$total_income_feb);
@@ -686,7 +686,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Total_Income');
 
-    $total_income_mar_per = ($total_income_mar*100)/$total_income_yearly;
+    $total_income_mar_per = ($total_income_mar*100)/max(1,$total_income_yearly);
     $total_income_mar_per_10 = (($total_income_mar_per*10)/100)%10;
 
     $request->session()->put('total_income_mar',$total_income_mar);
@@ -700,7 +700,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Total_Income');
 
-    $total_income_apr_per = ($total_income_apr*100)/$total_income_yearly;
+    $total_income_apr_per = ($total_income_apr*100)/max(1,$total_income_yearly);
     $total_income_apr_per_10 = (($total_income_apr_per*10)/100)%10;
 
     $request->session()->put('total_income_apr',$total_income_apr);
@@ -714,7 +714,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Total_Income');
 
-    $total_income_may_per = ($total_income_may*100)/$total_income_yearly;
+    $total_income_may_per = ($total_income_may*100)/max(1,$total_income_yearly);
     $total_income_may_per_10 = (($total_income_may_per*10)/100)%10;
 
     $request->session()->put('total_income_may',$total_income_may);
@@ -728,7 +728,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Total_Income');
 
-    $total_income_jun_per = ($total_income_jun*100)/$total_income_yearly;
+    $total_income_jun_per = ($total_income_jun*100)/max(1,$total_income_yearly);
     $total_income_jun_per_10 = (($total_income_jun_per*10)/100)%10;
 
     $request->session()->put('total_income_jun',$total_income_jun);
@@ -742,7 +742,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Total_Income');
 
-    $total_income_jul_per = ($total_income_jul*100)/$total_income_yearly;
+    $total_income_jul_per = ($total_income_jul*100)/max(1,$total_income_yearly);
     $total_income_jul_per_10 = (($total_income_jul_per*10)/100)%10;
 
     $request->session()->put('total_income_jul',$total_income_jul);
@@ -756,7 +756,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Total_Income');
 
-    $total_income_aug_per = ($total_income_aug*100)/$total_income_yearly;
+    $total_income_aug_per = ($total_income_aug*100)/max(1,$total_income_yearly);
     $total_income_aug_per_10 = (($total_income_aug_per*10)/100)%10;
 
     $request->session()->put('total_income_aug',$total_income_aug);
@@ -770,7 +770,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Total_Income');
 
-    $total_income_sep_per = ($total_income_sep*100)/$total_income_yearly;
+    $total_income_sep_per = ($total_income_sep*100)/max(1,$total_income_yearly);
     $total_income_sep_per_10 = (($total_income_sep_per*10)/100)%10;
 
     $request->session()->put('total_income_sep',$total_income_sep);
@@ -784,7 +784,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Total_Income');
 
-    $total_income_oct_per = ($total_income_oct*100)/$total_income_yearly;
+    $total_income_oct_per = ($total_income_oct*100)/max(1,$total_income_yearly);
     $total_income_oct_per_10 = (($total_income_oct_per*10)/100)%10;
 
     $request->session()->put('total_income_oct',$total_income_oct);
@@ -798,7 +798,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Total_Income');
 
-    $total_income_nov_per = ($total_income_nov*100)/$total_income_yearly;
+    $total_income_nov_per = ($total_income_nov*100)/max(1,$total_income_yearly);
     $total_income_nov_per_10 = (($total_income_nov_per*10)/100)%10;
 
     $request->session()->put('total_income_nov',$total_income_nov);
@@ -812,7 +812,7 @@ function set_up_home(Request $request){
         ->where('Entry_Year', $year)
         ->sum('Total_Income');
 
-    $total_income_dec_per = ($total_income_dec*100)/$total_income_yearly;
+    $total_income_dec_per = ($total_income_dec*100)/max(1,$total_income_yearly);
     $total_income_dec_per_10 = (($total_income_dec_per*10)/100)%10;
 
     $request->session()->put('total_income_dec',$total_income_dec);
@@ -977,16 +977,14 @@ function unblock_account(Request $request, $emp_id){
 
 function employee_add_form(Request $request){
 
-    $specialty['specialty']=DB::table('doctors')
+    $specialty['specialty']=DB::table('specialties')
         ->select('Specialty')
         ->orderBy('Specialty','asc')
-        ->distinct('Specialty')
         ->get();
 
-    $department['department']=DB::table('doctors')
+    $department['department']=DB::table('departments')
         ->select('Department')
         ->orderBy('Department','asc')
-        ->distinct('Department')
         ->get();
 
     # Returning to the view below.
@@ -1051,6 +1049,14 @@ function employee_add(Request $request){
             $department = $request->input('department');
             $basic_fee = $request->input('basic_fee');
             $discount = $request->input('discount');
+
+            // Auto-save new specialty/department to master lists
+            if ($specialty) {
+                DB::table('specialties')->updateOrInsert(['Specialty' => $specialty], ['Specialty' => $specialty]);
+            }
+            if ($department) {
+                DB::table('departments')->updateOrInsert(['Department' => $department], ['Department' => $department]);
+            }
 
             $type = "doctor";
 
@@ -3410,10 +3416,289 @@ function unblock_test(Request $request, $id, $name){
 # End of function unblock_test.                             <-------#
                                                                     #
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-# Note: Hello, future me,
-# 
-# 
-# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+
+
+#########################
+#### FUNCTION-NO::48 ####
+#########################
+# Specialty-Department Management Page.
+
+function show_specialties(Request $request){
+
+    $specialties = DB::table('specialties')
+        ->orderBy('Specialty', 'asc')
+        ->get();
+
+    return view('hospital/admin/specialties', compact('specialties'));
+
+}
+
+# End of function show_specialties.                         <-------#
+
+
+
+
+#########################
+#### FUNCTION-NO::48b ####
+#########################
+# Specialty detail / department management page.
+
+function specialty_detail_page(Request $request, $id){
+
+    $specialty = DB::table('specialties')->where('id', $id)->first();
+
+    if (!$specialty) {
+        return redirect('/admin/specialties');
+    }
+
+    $departments = DB::table('departments')
+        ->where('specialty_id', $id)
+        ->orderBy('Department', 'asc')
+        ->get();
+
+    return view('hospital/admin/specialty_detail', compact('specialty', 'departments'));
+
+}
+
+# End of function show_specialties.                         <-------#
+
+
+
+
+#########################
+#### FUNCTION-NO::49 ####
+#########################
+# AJAX: return departments JSON for a given specialty name.
+
+function departments_by_specialty(Request $request, $specialty_name){
+
+    $specialty = DB::table('specialties')
+        ->where('Specialty', $specialty_name)
+        ->first();
+
+    if (!$specialty) {
+        return response()->json([]);
+    }
+
+    $departments = DB::table('departments')
+        ->where('specialty_id', $specialty->id)
+        ->orderBy('Department', 'asc')
+        ->get(['id', 'Department']);
+
+    return response()->json($departments);
+
+}
+
+# End of function departments_by_specialty.                 <-------#
+
+
+
+
+#########################
+#### FUNCTION-NO::50 ####
+#########################
+# Add specialty.
+
+function add_specialty(Request $request){
+
+    $ad_id = $request->session()->get('ADMIN_SESSION_ID');
+    $name = trim($request->input('specialty_name'));
+
+    if ($name) {
+        DB::table('specialties')->updateOrInsert(['Specialty' => $name], ['Specialty' => $name]);
+        DB::table('admin_activity_log')->insert(['Ad_ID' => $ad_id, 'Log' => 'Specialty added: '.$name]);
+        session()->flash('msg', "Specialty '$name' added.");
+        session()->flash('msgHook', 'entry');
+    }
+
+    return redirect('/admin/specialties');
+
+}
+
+# End of function add_specialty.                            <-------#
+
+
+
+
+#########################
+#### FUNCTION-NO::51 ####
+#########################
+# Edit specialty.
+
+function edit_specialty(Request $request, $id){
+
+    $ad_id = $request->session()->get('ADMIN_SESSION_ID');
+    $name = trim($request->input('specialty_name'));
+
+    if ($name && $id) {
+        DB::table('specialties')->where('id', $id)->update(['Specialty' => $name]);
+        DB::table('admin_activity_log')->insert(['Ad_ID' => $ad_id, 'Log' => 'Specialty updated: '.$name]);
+        session()->flash('msg', "Specialty updated to '$name'.");
+        session()->flash('msgHook', 'edit');
+    }
+
+    return redirect('/admin/specialty/'.$id);
+
+}
+
+# End of function edit_specialty.                           <-------#
+
+
+
+
+#########################
+#### FUNCTION-NO::52 ####
+#########################
+# Delete specialty — open modal / cancel / confirm.
+
+function open_modal_specialty(Request $request, $id){
+
+    session()->put('modal', 'on');
+    session()->put('modal_type', 'specialty');
+    session()->put('del_specialty_id', $id);
+    return redirect('/admin/specialties');
+
+}
+
+function close_modal_specialty(Request $request){
+
+    session()->forget(['modal', 'modal_type', 'del_specialty_id']);
+    return redirect('/admin/specialties');
+
+}
+
+function delete_specialty(Request $request){
+
+    $ad_id = $request->session()->get('ADMIN_SESSION_ID');
+    $id = session()->get('del_specialty_id');
+
+    if ($id) {
+        $specialty = DB::table('specialties')->where('id', $id)->first();
+        $name = $specialty ? $specialty->Specialty : 'unknown';
+        DB::table('departments')->where('specialty_id', $id)->update(['specialty_id' => null]);
+        DB::table('specialties')->where('id', $id)->delete();
+        DB::table('admin_activity_log')->insert(['Ad_ID' => $ad_id, 'Log' => 'Specialty deleted: '.$name]);
+        session()->flash('msg', "Specialty '$name' deleted.");
+        session()->flash('msgHook', 'delete');
+    }
+
+    session()->forget(['modal', 'modal_type', 'del_specialty_id']);
+    return redirect('/admin/specialties');
+
+}
+
+# End of specialty delete functions.                        <-------#
+
+
+
+
+#########################
+#### FUNCTION-NO::53 ####
+#########################
+# Add department.
+
+function add_department(Request $request){
+
+    $ad_id = $request->session()->get('ADMIN_SESSION_ID');
+    $name = trim($request->input('department_name'));
+    $specialty_id = $request->input('specialty_id') ?: null;
+
+    if ($name) {
+        DB::table('departments')->updateOrInsert(
+            ['Department' => $name],
+            ['Department' => $name, 'specialty_id' => $specialty_id]
+        );
+        DB::table('admin_activity_log')->insert(['Ad_ID' => $ad_id, 'Log' => 'Department added: '.$name]);
+        session()->flash('msg', "Department '$name' added.");
+        session()->flash('msgHook', 'entry');
+    }
+
+    return redirect('/admin/specialty/'.$specialty_id);
+
+}
+
+# End of function add_department.                           <-------#
+
+
+
+
+#########################
+#### FUNCTION-NO::54 ####
+#########################
+# Edit department.
+
+function edit_department(Request $request, $id){
+
+    $ad_id = $request->session()->get('ADMIN_SESSION_ID');
+    $name = trim($request->input('department_name'));
+    $specialty_id = $request->input('specialty_id') ?: null;
+
+    if ($name && $id) {
+        DB::table('departments')->where('id', $id)->update([
+            'Department' => $name,
+            'specialty_id' => $specialty_id,
+        ]);
+        DB::table('admin_activity_log')->insert(['Ad_ID' => $ad_id, 'Log' => 'Department updated: '.$name]);
+        session()->flash('msg', "Department updated to '$name'.");
+        session()->flash('msgHook', 'edit');
+    }
+
+    return redirect('/admin/specialty/'.$specialty_id);
+
+}
+
+# End of function edit_department.                          <-------#
+
+
+
+
+#########################
+#### FUNCTION-NO::55 ####
+#########################
+# Delete department — open modal / cancel / confirm.
+
+function open_modal_department(Request $request, $id){
+
+    $dept = DB::table('departments')->where('id', $id)->first();
+    session()->put('modal', 'on');
+    session()->put('modal_type', 'department');
+    session()->put('del_department_id', $id);
+    session()->put('del_dept_specialty_id', $dept ? $dept->specialty_id : null);
+    return redirect('/admin/specialty/'.($dept ? $dept->specialty_id : ''));
+
+}
+
+function close_modal_department(Request $request){
+
+    $specialty_id = session()->get('del_dept_specialty_id');
+    session()->forget(['modal', 'modal_type', 'del_department_id', 'del_dept_specialty_id']);
+    return redirect('/admin/specialty/'.$specialty_id);
+
+}
+
+function delete_department(Request $request){
+
+    $ad_id = $request->session()->get('ADMIN_SESSION_ID');
+    $id = session()->get('del_department_id');
+    $specialty_id = session()->get('del_dept_specialty_id');
+
+    if ($id) {
+        $dept = DB::table('departments')->where('id', $id)->first();
+        $name = $dept ? $dept->Department : 'unknown';
+        DB::table('departments')->where('id', $id)->delete();
+        DB::table('admin_activity_log')->insert(['Ad_ID' => $ad_id, 'Log' => 'Department deleted: '.$name]);
+        session()->flash('msg', "Department '$name' deleted.");
+        session()->flash('msgHook', 'delete');
+    }
+
+    session()->forget(['modal', 'modal_type', 'del_department_id', 'del_dept_specialty_id']);
+    return redirect('/admin/specialty/'.$specialty_id);
+
+}
+
+# End of department delete functions.                       <-------#
 
 
 

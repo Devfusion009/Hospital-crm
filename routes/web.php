@@ -25,7 +25,7 @@ use Illuminate\Http\Request;
 Route::get('/',function(Request $request){
         
     # Date and day set up.
-    date_default_timezone_set('Asia/Dhaka');
+    date_default_timezone_set('America/New_York');
     $date = date("Y-m-d");
 
     $timestamp = strtotime($date);
@@ -201,6 +201,9 @@ Route::group(['middleware'=>['receptionAuth']],function() {
     # filtering data in Patient list page.
     # Redirecting to [FUNCTION-NO::13.5]---in-controller.
     Route::post('/reception/filter/summary/','App\Http\Controllers\reception\add_patient@filter_summary');
+
+    # Mark a Due appointment as Paid.
+    Route::post('/reception/payment/mark-paid','App\Http\Controllers\reception\add_patient@mark_paid');
 
     ##############################################################################################################################################
     # Appointments cancellation after submission.  [C::add_patient.php]
@@ -1552,7 +1555,40 @@ Route::group(['middleware'=>['adminAuth']],function() {
     # Redirecting to [FUNCTION-NO::47]---in-controller.
     Route::get('/admin/test/unblock/{id}/{name}','App\Http\Controllers\admin\admin@unblock_test');
 
+    ##############################################################################################################################################
+    # Specialty-Department Management.  [C::admin.php]
+    ##############################################################################################################################################
 
+    # Specialty list page.
+    Route::get('/admin/specialties','App\Http\Controllers\admin\admin@show_specialties');
+
+    # Specialty detail / department management page.
+    Route::get('/admin/specialty/{id}','App\Http\Controllers\admin\admin@specialty_detail_page');
+
+    # Add specialty.
+    Route::post('/admin/specialty/add','App\Http\Controllers\admin\admin@add_specialty');
+
+    # Edit specialty.
+    Route::post('/admin/specialty/edit/{id}','App\Http\Controllers\admin\admin@edit_specialty');
+
+    # Delete specialty (modal flow — static routes before wildcard).
+    Route::get('/admin/specialty/delete/cancel','App\Http\Controllers\admin\admin@close_modal_specialty');
+    Route::get('/admin/specialty/delete/confirm','App\Http\Controllers\admin\admin@delete_specialty');
+    Route::get('/admin/specialty/delete/{id}','App\Http\Controllers\admin\admin@open_modal_specialty');
+
+    # Add department.
+    Route::post('/admin/department/add','App\Http\Controllers\admin\admin@add_department');
+
+    # Edit department.
+    Route::post('/admin/department/edit/{id}','App\Http\Controllers\admin\admin@edit_department');
+
+    # Delete department (modal flow — static routes before wildcard).
+    Route::get('/admin/department/delete/cancel','App\Http\Controllers\admin\admin@close_modal_department');
+    Route::get('/admin/department/delete/confirm','App\Http\Controllers\admin\admin@delete_department');
+    Route::get('/admin/department/delete/{id}','App\Http\Controllers\admin\admin@open_modal_department');
+
+    # AJAX: departments filtered by specialty name.
+    Route::get('/admin/api/departments/{specialty_name}','App\Http\Controllers\admin\admin@departments_by_specialty');
 
 
 

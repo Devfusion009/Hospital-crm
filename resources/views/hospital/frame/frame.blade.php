@@ -80,7 +80,7 @@
 
             <div class="left_side_top">
 
-                <p class="title">MCGH Portal</p>
+                <p class="title">PGH Portal</p>
                 <div class="line"></div>
                 <p class="user_name_id">
                     
@@ -143,7 +143,7 @@
                     <i class="fas fa-bars menu_btn"></i>
                 </a>
                 <p class="page_type">@yield('page_type')</p>
-                <a href="{{url('/logout')}}">
+                <a href="javascript:void(0);" onclick="showLogoutConfirm()">
                     <i class="fas fa-power-off log_out_btn"></i>
                 </a>
 
@@ -230,6 +230,27 @@
 
     </div>
 
+
+<!-- Logout confirmation modal -->
+<div class="modal" id="logoutModal" style="display:none;">
+    <p class="modal_title">Confirm Logout</p>
+    <div class="modal_body">
+        <p style="text-align:center; margin-bottom:8px;">Are you sure you want to logout?</p>
+        <div class="modal_btn">
+            <a class="modal_yes" href="{{url('/logout')}}">Yes</a>
+            <a class="modal_no" href="javascript:void(0);" onclick="hideLogoutConfirm()">No</a>
+        </div>
+    </div>
+</div>
+
+<script>
+function showLogoutConfirm() {
+    document.getElementById('logoutModal').style.display = 'block';
+}
+function hideLogoutConfirm() {
+    document.getElementById('logoutModal').style.display = 'none';
+}
+</script>
 
 </body>
 </html>

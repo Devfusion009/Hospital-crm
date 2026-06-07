@@ -1,6 +1,6 @@
 function calcDisc(){
 
-    if (document.getElementById('fee').value !== undefined) {
+    if (document.getElementById('fee') && document.getElementById('fee').value !== undefined) {
 
         var disc = document.getElementById('disc').value;
         var fee = document.getElementById('fee').value;
@@ -27,7 +27,7 @@ function calcDisc(){
 
 function calcAdmissionFee(){
 
-    if (document.getElementById('received').value !== undefined) {
+    if (document.getElementById('received') && document.getElementById('received').value !== undefined) {
 
         var r = document.getElementById('received').value;
         var p = document.getElementById('previous').value;
@@ -45,7 +45,7 @@ function calcAdmissionFee(){
 
 function calcAppointmentFee(){
 
-    if (document.getElementById('r2').value !== undefined) {
+    if (document.getElementById('r2') && document.getElementById('r2').value !== undefined) {
 
         var r2 = document.getElementById('r2').value;
         var e2 = document.getElementById('estimate').value;

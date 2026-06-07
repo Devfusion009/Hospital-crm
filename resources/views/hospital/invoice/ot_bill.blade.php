@@ -85,7 +85,7 @@ table{
             <td style="line-height:1.5;">
 
                 <p style="font-size:35px; margin:0px;">ময়নামতি ক্যান্টনমেন্ট জেনারেল হাসপাতাল</p>
-                <p style="font-size:28px; margin:0px;">MAYNAMATI CANTONMENT GENERAL HOSPITAL</p>
+                <p style="font-size:28px; margin:0px;">PINNACLE GENERAL HOSPITAL</p>
                 <p style="font-size:25px; margin:0px;">টিপরা বাজার,কুমিল্লা সেনানিবাস</p>
                 <p style="font-size:20px ;background-color:#04AA6D; color:#fff;">মোবাইল-০১৭৩০-০৮৭৯৩৯,মোবাইল-০১৭৩০-০৮৭৯৪৯ ,ফোন ০৮১-৬০-৭,বর্ধিত-সামরিক ৩৫৩৬,বেসামরিক ৭২৭০৭</p>
 
