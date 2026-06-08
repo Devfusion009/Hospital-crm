@@ -65,7 +65,7 @@ function set_up_home(Request $request){
     session(['REST' => $rest]);
 
     # Date and day set up.
-    date_default_timezone_set('America/New_York');
+    date_default_timezone_set('Asia/Kolkata');
     $date = date("Y-m-d");
 
     $timestamp = strtotime($date);
@@ -786,7 +786,7 @@ function pay_salary_submit(Request $request){
                 ->insert($hospital_income_logs);
 
                 # Generating message.
-                $message2=$amount.'Tk, salary paid to: '.$id.', by: '.$request->session()->get('ACC_SESSION_ID').' on '.$request->session()->get('DATE_TODAY');
+                $message2='₹'.$amount.', salary paid to: '.$id.', by: '.$request->session()->get('ACC_SESSION_ID').' on '.$request->session()->get('DATE_TODAY');
 
                 # Log entry on transaction log.
                 $transaction_log=array(
@@ -881,7 +881,7 @@ function pay_salary_submit(Request $request){
                 ->insert($hospital_income_logs);
 
                 # Generating message.
-                $message2=$amount.'Tk, salary paid to: '.$id.', by: '.$request->session()->get('ACC_SESSION_ID').' on '.$request->session()->get('DATE_TODAY');
+                $message2='₹'.$amount.', salary paid to: '.$id.', by: '.$request->session()->get('ACC_SESSION_ID').' on '.$request->session()->get('DATE_TODAY');
 
                 # Log entry on transaction log.
                 $transaction_log=array(
@@ -939,7 +939,7 @@ function pay_salary_submit(Request $request){
             ->insert($hospital_income_logs);
 
             # Generating message.
-            $message2=$amount.'Tk, salary paid to: '.$id.', by: '.$request->session()->get('ACC_SESSION_ID').' on '.$request->session()->get('DATE_TODAY');
+            $message2='₹'.$amount.', salary paid to: '.$id.', by: '.$request->session()->get('ACC_SESSION_ID').' on '.$request->session()->get('DATE_TODAY');
 
             # Log entry on transaction log.
             $transaction_log=array(
@@ -991,7 +991,7 @@ function pay_salary_submit(Request $request){
             ->insert($hospital_income_logs);
 
             # Generating message.
-            $message2=$amount.'Tk, salary paid to: '.$name.', by: '.$request->session()->get('ACC_SESSION_ID').' on '.$request->session()->get('DATE_TODAY');
+            $message2='₹'.$amount.', salary paid to: '.$name.', by: '.$request->session()->get('ACC_SESSION_ID').' on '.$request->session()->get('DATE_TODAY');
 
             # Log entry on transaction log.
             $transaction_log=array(
@@ -1444,7 +1444,7 @@ function pay_creditors(Request $request){
     $name = $request->input('name');
 
     # Generating message.
-    $message2=$payed_amount.'Tk, salary paid to: '.$name.', by: '.$request->session()->get('ACC_SESSION_ID').' on '.$request->session()->get('DATE_TODAY');
+    $message2='₹'.$payed_amount.', salary paid to: '.$name.', by: '.$request->session()->get('ACC_SESSION_ID').' on '.$request->session()->get('DATE_TODAY');
 
     # Log entry on transaction log.
     $transaction_log=array(
@@ -1661,7 +1661,7 @@ function search_admitted(Request $request){
 
 function release_patient_details(Request $request, $a_id){
 
-    date_default_timezone_set('America/New_York');
+    date_default_timezone_set('Asia/Kolkata');
     session(['a_id' => $a_id]);
 
     # getting log data.
@@ -2367,7 +2367,7 @@ function ambulance_log_entry(Request $request){
         ->insert($hospital_income_logs);
 
     # Generating message.
-    $message2=$amount.'Tk, ambulance related transaction: ('.$ambulance_info.'), by: '.$request->session()->get('ACC_SESSION_ID').' on '.$request->session()->get('DATE_TODAY');
+    $message2='₹'.$amount.', ambulance related transaction: ('.$ambulance_info.'), by: '.$request->session()->get('ACC_SESSION_ID').' on '.$request->session()->get('DATE_TODAY');
 
     # Log entry on transaction log.
     $transaction_log=array(
@@ -2472,7 +2472,7 @@ function other_log_entry(Request $request){
         ->insert($hospital_income_logs);
 
     # Generating message.
-    $message2=$amount.'Tk, others transaction: ('.$transaction_message.'), by: '.$request->session()->get('ACC_SESSION_ID').' on '.$request->session()->get('DATE_TODAY');
+    $message2='₹'.$amount.', others transaction: ('.$transaction_message.'), by: '.$request->session()->get('ACC_SESSION_ID').' on '.$request->session()->get('DATE_TODAY');
 
     # Log entry on transaction log.
     $transaction_log=array(

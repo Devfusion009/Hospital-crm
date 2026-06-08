@@ -236,7 +236,7 @@
 
             <div class="doctor_name_dept">
                 <p class="doctor_name">{{$doctor->Dr_Name}}</p>
-                <p> Wallet: {{$doctor->Wallet}} tk </p>
+                <p> Wallet: ₹{{$doctor->Wallet}} </p>
             </div>
         </button>
     </form>

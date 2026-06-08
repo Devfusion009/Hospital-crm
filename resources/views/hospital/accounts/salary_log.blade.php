@@ -209,7 +209,7 @@
 
             <div class="patient_form_element_three_is_to_one">
 
-                <p><b>Log details</b> of {{Session::get('Salary_log_of_Emp_Name')}} ({{Session::get('Salary_log_of_Emp_ID')}}). From {{Session::get('from')}} To {{Session::get('to')}}. Total paid: {{Session::get('Salary_Lifetime')}}Tk.</p>
+                <p><b>Log details</b> of {{Session::get('Salary_log_of_Emp_Name')}} ({{Session::get('Salary_log_of_Emp_ID')}}). From {{Session::get('from')}} To {{Session::get('to')}}. Total paid: ₹{{Session::get('Salary_Lifetime')}}.</p>
 
                 <form class="text_right" action="{{url('/accounts/salary/log/'.Session::get('Salary_log_of_Emp_ID'))}}" method="get">
                 @csrf
@@ -220,7 +220,7 @@
 
         @else
 
-            <p><b>Log details</b> of {{Session::get('Salary_log_of_Emp_Name')}} ({{Session::get('Salary_log_of_Emp_ID')}}). Lifetime salary paid: {{Session::get('Salary_Lifetime')}}Tk.</p> 
+            <p><b>Log details</b> of {{Session::get('Salary_log_of_Emp_Name')}} ({{Session::get('Salary_log_of_Emp_ID')}}). Lifetime salary paid: ₹{{Session::get('Salary_Lifetime')}}.</p> 
 
         @endif
 

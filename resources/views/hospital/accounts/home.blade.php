@@ -21,7 +21,7 @@
         google.charts.setOnLoadCallback(drawChart);
         function drawChart() {
         var data = google.visualization.arrayToDataTable([
-            ['Accounts', 'Taka'],
+            ['Accounts', 'Amount (₹)'],
             ['Total Commission',     {{Session::get('COMMISSION')}}],
             ['Total Vat',      {{Session::get('VAT')}}],
             ['Doctor Salary',  {{Session::get('REST')}}]

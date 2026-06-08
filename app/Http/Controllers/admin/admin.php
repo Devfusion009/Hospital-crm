@@ -65,7 +65,7 @@ function set_up_home(Request $request){
     session(['modal' => 'off']);
 
     # Date and day set up.
-    date_default_timezone_set('America/New_York');
+    date_default_timezone_set('Asia/Kolkata');
     $date = date("Y-m-d");
     $year = date("Y");
 

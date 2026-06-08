@@ -208,7 +208,7 @@
 
     <span></span>
         
-        <p><b>{{session('logs_hook')}} Logs, Sum: {{session('total_of_data')}}</b></p>
+        <p><b>{{session('logs_hook')}} Logs, Sum: ₹{{session('total_of_data')}}</b></p>
 
     <span></span>
 
@@ -233,7 +233,7 @@
                         @foreach($result as $item)
                         <tr class="frame_rows">
                             <td class="frame_data" data-label="S/N"><?php echo $serial; $serial++; ?></td>
-                            <td class="frame_data" data-label="Date">{{$item->Time_Stamp}}</td>
+                            <td class="frame_data" data-label="Date">{{$item->Entry_Date}}</td>
                             <td class="frame_data text_left" data-label="Message">{{$item->Message}}</td>
                             <td class="frame_data text_left" data-label="Type">{{$item->Credit_Type}}</td>
                             <td class="frame_data text_right" data-label="Amount">{{$item->$hook}}</td>
@@ -242,13 +242,13 @@
 
                     @elseif(session('tp')=='2')
 
-                        <?php 
+                        <?php
                             $serial = 1;
                         ?>
                         @foreach($result as $item)
                         <tr class="frame_rows">
                             <td class="frame_data" data-label="S/N"><?php echo $serial; $serial++; ?></td>
-                            <td class="frame_data" data-label="Date">{{$item->Time_Stamp}}</td>
+                            <td class="frame_data" data-label="Date">{{$item->Log_Date}}</td>
                             <td class="frame_data text_left" data-label="Message">{{$item->Log_Message}}</td>
                             <td class="frame_data text_left" data-label="Type">{{$item->Log_Type}}</td>
                             <td class="frame_data text_right" data-label="Amount">{{$item->Log_Amount}}</td>

@@ -274,7 +274,7 @@
 
         <a href="{{url('/accounts/salary/log/'.$item->D_ID)}}" class="content_container_bg_change_thin text_center center_element">{{$item->Dr_Name}}</a>
 
-        <p class="content_container_bg_change_thin text_center center_element">{{$item->Wallet}}Tk</p>
+        <p class="content_container_bg_change_thin text_center center_element">₹{{$item->Wallet}}</p>
 
         <form action="{{url('/accounts/pay/salary/submit/')}}" method="post" class="content_container_bg_change_thin">
         @csrf
@@ -323,7 +323,7 @@
 
         <a href="{{url('/accounts/salary/log/'.$item->N_ID)}}" class="content_container_bg_change_thin text_center center_element">{{$item->N_Name}}</a>
 
-        <p class="content_container_bg_change_thin text_center center_element">{{$item->Wallet}}Tk</p>
+        <p class="content_container_bg_change_thin text_center center_element">₹{{$item->Wallet}}</p>
 
         <form action="{{url('/accounts/pay/salary/submit/')}}" method="post" class="content_container_bg_change_thin">
         @csrf

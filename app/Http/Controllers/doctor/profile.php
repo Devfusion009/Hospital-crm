@@ -41,7 +41,7 @@ function set_up_home(Request $request){
     session(['VAT' => $acc_var->Vat]);
     session(['COMMISSION' => $acc_var->Commission]);
 
-    date_default_timezone_set('America/New_York');
+    date_default_timezone_set('Asia/Kolkata');
     $date = date("Y-m-d");
 
     $timestamp = strtotime($date);
@@ -190,7 +190,7 @@ function search_patient(Request $request){
     ->orderBy('AI_ID','desc')
     ->get();
 
-    date_default_timezone_set('America/New_York');
+    date_default_timezone_set('Asia/Kolkata');
     $time = date("h:i:sa");
 
     $request->session()->put('CURRENT_TIME',$time);

@@ -42,14 +42,14 @@
 </li>
 
 <li class="link_item disNone" id="slideIn">
-    <a onclick="slideIn();" href="#" class="link">
+    <a onclick="slideIn(); return false;" href="#" class="link">
         <i class="link_icons fas fa-caret-square-right"></i>
         <span class="link_name"> Activity Log </span>
     </a>
 </li>
 
 <li class="link_item" id="slideOut">
-    <a onclick="slideOut();" href="#" class="link">
+    <a onclick="slideOut(); return false;" href="#" class="link">
         <i class="link_icons fas fa-caret-square-left"></i>
         <span class="link_name"> Activity Log </span>
     </a>
@@ -63,23 +63,9 @@
 </li>
 
 <li class="link_item">
-    <a href="#" class="link" onclick="toggleSubLinkContainer()">
+    <a href="#" class="link" onclick="toggleSubLinkContainer(); return false;">
         <i class="link_icons fas fa-users"></i>
         <span class="link_name"> Employees </span>
-    </a>
-</li>
-
-<li class="link_item">
-    <a href="#" class="link" onclick="toggleSubLinkContainer2()">
-        <i class="link_icons fas fa-procedures"></i>
-        <span class="link_name"> Wards </span>
-    </a>
-</li>
-
-<li class="link_item">
-    <a href="#" class="link" onclick="toggleSubLinkContainer3()">
-        <i class="link_icons fas fa-procedures"></i>
-        <span class="link_name"> Cabins </span>
     </a>
 </li>
 
@@ -129,6 +115,13 @@
 
 </div>
 
+<li class="link_item">
+    <a href="#" class="link" onclick="toggleSubLinkContainer2(); return false;">
+        <i class="link_icons fas fa-bed"></i>
+        <span class="link_name"> Wards </span>
+    </a>
+</li>
+
 <div class="sub_link_item disNone" id="subLinkContainer2">
 
     <li class="link_item">
@@ -161,6 +154,13 @@
 
 </div>
 
+<li class="link_item">
+    <a href="#" class="link" onclick="toggleSubLinkContainer3(); return false;">
+        <i class="link_icons fas fa-door-open"></i>
+        <span class="link_name"> Cabins </span>
+    </a>
+</li>
+
 <div class="sub_link_item disNone" id="subLinkContainer3">
 
     <li class="link_item">
@@ -187,7 +187,7 @@
 </div>
 
 <li class="link_item">
-    <a href="#" class="link" onclick="toggleSubLinkContainer4()">
+    <a href="#" class="link" onclick="toggleSubLinkContainer4(); return false;">
         <i class="link_icons fas fa-vials"></i>
         <span class="link_name"> Tests </span>
     </a>
@@ -444,7 +444,7 @@
 
                     <div class="patient_form_element_three_is_to_one">
 
-                        <b class="content_container_bg_less_thin text_center">Total this year: {{Session::get('credit_yearly')}} Tk</b>
+                        <b class="content_container_bg_less_thin text_center">Total this year: ₹{{Session::get('credit_yearly')}}</b>
 
                         <div class="patient_form_element_one_is_to_one_is_to_one">
                             <a class="content_container_white_thin btn form_btn title_bar_purple" href="#" onclick="creditGraph()">Credit</a>
@@ -459,7 +459,7 @@
                 <div class="graph" id="creditG">
 
                     <div class="popMsgContainer">
-                        <p class="graph_bar_title"><abbr title="Credit amount: {{Session::get('credit_jan')}} tk, Percentage: ({{Session::get('credit_jan_per')}})%">Jan </abbr></p>
+                        <p class="graph_bar_title"><abbr title="Credit amount: ₹{{Session::get('credit_jan')}}, Percentage: ({{Session::get('credit_jan_per')}})%">Jan </abbr></p>
                         <div class="graph_bar" height="100%">
                             @for ($i = 0; $i < Session::get('credit_jan_per_10'); $i++)
                             <span class="graph_bar_sec"></span>
@@ -468,7 +468,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">January <br> Credit amount: {{Session::get('credit_jan')}} tk <br> Percentage: ({{Session::get('credit_jan_per')}})%</span>
+                        <span class="popMsg">January <br> Credit amount: ₹{{Session::get('credit_jan')}} <br> Percentage: ({{Session::get('credit_jan_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -481,7 +481,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">February <br> Credit amount: {{Session::get('credit_feb')}} tk <br> Percentage: ({{Session::get('credit_feb_per')}})%</span>
+                        <span class="popMsg">February <br> Credit amount: ₹{{Session::get('credit_feb')}} <br> Percentage: ({{Session::get('credit_feb_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -494,7 +494,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">March <br> Credit amount: {{Session::get('credit_mar')}} tk <br> Percentage: ({{Session::get('credit_mar_per')}})%</span>
+                        <span class="popMsg">March <br> Credit amount: ₹{{Session::get('credit_mar')}} <br> Percentage: ({{Session::get('credit_mar_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -507,7 +507,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">April <br> Credit amount: {{Session::get('credit_apr')}} tk <br> Percentage: ({{Session::get('credit_apr_per')}})%</span>
+                        <span class="popMsg">April <br> Credit amount: ₹{{Session::get('credit_apr')}} <br> Percentage: ({{Session::get('credit_apr_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -520,7 +520,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">May <br> Credit amount: {{Session::get('credit_may')}} tk <br> Percentage: ({{Session::get('credit_may_per')}})%</span>
+                        <span class="popMsg">May <br> Credit amount: ₹{{Session::get('credit_may')}} <br> Percentage: ({{Session::get('credit_may_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -533,7 +533,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">June <br> Credit amount: {{Session::get('credit_jun')}} tk <br> Percentage: ({{Session::get('credit_jun_per')}})%</span>
+                        <span class="popMsg">June <br> Credit amount: ₹{{Session::get('credit_jun')}} <br> Percentage: ({{Session::get('credit_jun_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -546,7 +546,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">July <br> Credit amount: {{Session::get('credit_jul')}} tk <br> Percentage: ({{Session::get('credit_jul_per')}})%</span>
+                        <span class="popMsg">July <br> Credit amount: ₹{{Session::get('credit_jul')}} <br> Percentage: ({{Session::get('credit_jul_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -559,7 +559,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">August <br> Credit amount: {{Session::get('credit_aug')}} tk <br> Percentage: ({{Session::get('credit_aug_per')}})%</span>
+                        <span class="popMsg">August <br> Credit amount: ₹{{Session::get('credit_aug')}} <br> Percentage: ({{Session::get('credit_aug_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -572,7 +572,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">September <br> Credit amount: {{Session::get('credit_sep')}} tk <br> Percentage: ({{Session::get('credit_sep_per')}})%</span>
+                        <span class="popMsg">September <br> Credit amount: ₹{{Session::get('credit_sep')}} <br> Percentage: ({{Session::get('credit_sep_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -585,7 +585,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">October <br> Credit amount: {{Session::get('credit_oct')}} tk <br> Percentage: ({{Session::get('credit_oct_per')}})%</span>
+                        <span class="popMsg">October <br> Credit amount: ₹{{Session::get('credit_oct')}} <br> Percentage: ({{Session::get('credit_oct_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -598,7 +598,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">November <br> Credit amount: {{Session::get('credit_nov')}} tk <br> Percentage: ({{Session::get('credit_nov_per')}})%</span>
+                        <span class="popMsg">November <br> Credit amount: ₹{{Session::get('credit_nov')}} <br> Percentage: ({{Session::get('credit_nov_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -611,7 +611,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">December <br> Credit amount: {{Session::get('credit_dec')}} tk <br> Percentage: ({{Session::get('credit_dec_per')}})%</span>
+                        <span class="popMsg">December <br> Credit amount: ₹{{Session::get('credit_dec')}} <br> Percentage: ({{Session::get('credit_dec_per')}})%</span>
                     </div>
                 </div>
 
@@ -634,7 +634,7 @@
 
                     <div class="patient_form_element_three_is_to_one">
 
-                        <b class="content_container_bg_less_thin text_center">Total this year: {{Session::get('debit_yearly')}} Tk</b>
+                        <b class="content_container_bg_less_thin text_center">Total this year: ₹{{Session::get('debit_yearly')}}</b>
 
                         <div class="patient_form_element_one_is_to_one_is_to_one">
                             <a class="content_container_white_thin btn form_btn title_bar_purple" href="#" onclick="creditGraph()">Credit</a>
@@ -649,7 +649,7 @@
                 <div class="graph disNone" id="debitG">
 
                     <div class="popMsgContainer">
-                        <p class="graph_bar_title"><abbr title="Debit amount: {{Session::get('debit_jan')}} tk, Percentage: ({{Session::get('debit_jan_per')}})%">Jan </abbr></p>
+                        <p class="graph_bar_title"><abbr title="Debit amount: ₹{{Session::get('debit_jan')}}, Percentage: ({{Session::get('debit_jan_per')}})%">Jan </abbr></p>
                         <div class="graph_bar" height="100%">
                             @for ($i = 0; $i < Session::get('debit_jan_per_10'); $i++)
                             <span class="graph_bar_sec"></span>
@@ -658,7 +658,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">January <br> Debit amount: {{Session::get('debit_jan')}} tk <br> Percentage: ({{Session::get('debit_jan_per')}})%</span>
+                        <span class="popMsg">January <br> Debit amount: ₹{{Session::get('debit_jan')}} <br> Percentage: ({{Session::get('debit_jan_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -671,7 +671,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">February <br> Debit amount: {{Session::get('debit_feb')}} tk <br> Percentage: ({{Session::get('debit_feb_per')}})%</span>
+                        <span class="popMsg">February <br> Debit amount: ₹{{Session::get('debit_feb')}} <br> Percentage: ({{Session::get('debit_feb_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -684,7 +684,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">March <br> Debit amount: {{Session::get('debit_mar')}} tk <br> Percentage: ({{Session::get('debit_mar_per')}})%</span>
+                        <span class="popMsg">March <br> Debit amount: ₹{{Session::get('debit_mar')}} <br> Percentage: ({{Session::get('debit_mar_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -697,7 +697,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">April <br> Debit amount: {{Session::get('debit_apr')}} tk <br> Percentage: ({{Session::get('debit_apr_per')}})%</span>
+                        <span class="popMsg">April <br> Debit amount: ₹{{Session::get('debit_apr')}} <br> Percentage: ({{Session::get('debit_apr_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -710,7 +710,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">May <br> Debit amount: {{Session::get('debit_may')}} tk <br> Percentage: ({{Session::get('debit_may_per')}})%</span>
+                        <span class="popMsg">May <br> Debit amount: ₹{{Session::get('debit_may')}} <br> Percentage: ({{Session::get('debit_may_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -723,7 +723,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">June <br> Debit amount: {{Session::get('debit_jun')}} tk <br> Percentage: ({{Session::get('debit_jun_per')}})%</span>
+                        <span class="popMsg">June <br> Debit amount: ₹{{Session::get('debit_jun')}} <br> Percentage: ({{Session::get('debit_jun_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -736,7 +736,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">July <br> Debit amount: {{Session::get('debit_jul')}} tk <br> Percentage: ({{Session::get('debit_jul_per')}})%</span>
+                        <span class="popMsg">July <br> Debit amount: ₹{{Session::get('debit_jul')}} <br> Percentage: ({{Session::get('debit_jul_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -749,7 +749,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">August <br> Debit amount: {{Session::get('debit_aug')}} tk <br> Percentage: ({{Session::get('debit_aug_per')}})%</span>
+                        <span class="popMsg">August <br> Debit amount: ₹{{Session::get('debit_aug')}} <br> Percentage: ({{Session::get('debit_aug_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -762,7 +762,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">September <br> Debit amount: {{Session::get('debit_sep')}} tk <br> Percentage: ({{Session::get('debit_sep_per')}})%</span>
+                        <span class="popMsg">September <br> Debit amount: ₹{{Session::get('debit_sep')}} <br> Percentage: ({{Session::get('debit_sep_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -775,7 +775,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">October <br> Debit amount: {{Session::get('debit_oct')}} tk <br> Percentage: ({{Session::get('debit_oct_per')}})%</span>
+                        <span class="popMsg">October <br> Debit amount: ₹{{Session::get('debit_oct')}} <br> Percentage: ({{Session::get('debit_oct_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -788,7 +788,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">November <br> Debit amount: {{Session::get('debit_nov')}} tk <br> Percentage: ({{Session::get('debit_nov_per')}})%</span>
+                        <span class="popMsg">November <br> Debit amount: ₹{{Session::get('debit_nov')}} <br> Percentage: ({{Session::get('debit_nov_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -801,7 +801,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">December <br> Debit amount: {{Session::get('debit_dec')}} tk <br> Percentage: ({{Session::get('debit_dec_per')}})%</span>
+                        <span class="popMsg">December <br> Debit amount: ₹{{Session::get('debit_dec')}} <br> Percentage: ({{Session::get('debit_dec_per')}})%</span>
                     </div>
                 </div>
 
@@ -827,7 +827,7 @@
 
                     <div class="patient_form_element_three_is_to_one">
 
-                        <b class="content_container_bg_less_thin text_center">Total this year: {{Session::get('total_income_yearly')}} Tk</b>
+                        <b class="content_container_bg_less_thin text_center">Total this year: ₹{{Session::get('total_income_yearly')}}</b>
 
                         <div class="patient_form_element_one_is_to_one_is_to_one">
                             <a class="content_container_white_thin btn form_btn title_bar_purple" href="#" onclick="creditGraph()">Credit</a>
@@ -851,7 +851,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">January <br> Total income: {{Session::get('total_income_jan')}} tk <br> Percentage: ({{Session::get('total_income_jan_per')}})%</span>
+                        <span class="popMsg">January <br> Total income: ₹{{Session::get('total_income_jan')}} <br> Percentage: ({{Session::get('total_income_jan_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -864,7 +864,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">February <br> Total income: {{Session::get('total_income_feb')}} tk <br> Percentage: ({{Session::get('total_income_feb_per')}})%</span>
+                        <span class="popMsg">February <br> Total income: ₹{{Session::get('total_income_feb')}} <br> Percentage: ({{Session::get('total_income_feb_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -877,7 +877,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">March <br> Total income: {{Session::get('total_income_mar')}} tk <br> Percentage: ({{Session::get('total_income_mar_per')}})%</span>
+                        <span class="popMsg">March <br> Total income: ₹{{Session::get('total_income_mar')}} <br> Percentage: ({{Session::get('total_income_mar_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -890,7 +890,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">April <br> Total income: {{Session::get('total_income_apr')}} tk <br> Percentage: ({{Session::get('total_income_apr_per')}})%</span>
+                        <span class="popMsg">April <br> Total income: ₹{{Session::get('total_income_apr')}} <br> Percentage: ({{Session::get('total_income_apr_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -903,7 +903,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">May <br> Total income: {{Session::get('total_income_may')}} tk <br> Percentage: ({{Session::get('total_income_may_per')}})%</span>
+                        <span class="popMsg">May <br> Total income: ₹{{Session::get('total_income_may')}} <br> Percentage: ({{Session::get('total_income_may_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -916,7 +916,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">June <br> Total income: {{Session::get('total_income_jun')}} tk <br> Percentage: ({{Session::get('total_income_jun_per')}})%</span>
+                        <span class="popMsg">June <br> Total income: ₹{{Session::get('total_income_jun')}} <br> Percentage: ({{Session::get('total_income_jun_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -929,7 +929,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">July <br> Total income: {{Session::get('total_income_jul')}} tk <br> Percentage: ({{Session::get('total_income_jul_per')}})%</span>
+                        <span class="popMsg">July <br> Total income: ₹{{Session::get('total_income_jul')}} <br> Percentage: ({{Session::get('total_income_jul_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -942,7 +942,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">August <br> Total income: {{Session::get('total_income_aug')}} tk <br> Percentage: ({{Session::get('total_income_aug_per')}})%</span>
+                        <span class="popMsg">August <br> Total income: ₹{{Session::get('total_income_aug')}} <br> Percentage: ({{Session::get('total_income_aug_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -955,7 +955,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">September <br> Total income: {{Session::get('total_income_sep')}} tk <br> Percentage: ({{Session::get('total_income_sep_per')}})%</span>
+                        <span class="popMsg">September <br> Total income: ₹{{Session::get('total_income_sep')}} <br> Percentage: ({{Session::get('total_income_sep_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -968,7 +968,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">October <br> Total income: {{Session::get('total_income_oct')}} tk <br> Percentage: ({{Session::get('total_income_oct_per')}})%</span>
+                        <span class="popMsg">October <br> Total income: ₹{{Session::get('total_income_oct')}} <br> Percentage: ({{Session::get('total_income_oct_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -981,7 +981,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">November <br> Total income: {{Session::get('total_income_nov')}} tk <br> Percentage: ({{Session::get('total_income_nov_per')}})%</span>
+                        <span class="popMsg">November <br> Total income: ₹{{Session::get('total_income_nov')}} <br> Percentage: ({{Session::get('total_income_nov_per')}})%</span>
                     </div>
 
                     <div class="popMsgContainer">
@@ -994,7 +994,7 @@
                             <span class="graph_bar_sec_dud"></span>
                             @endfor
                         </div>
-                        <span class="popMsg">December <br> Total income: {{Session::get('total_income_dec')}} tk <br> Percentage: ({{Session::get('total_income_dec_per')}})%</span>
+                        <span class="popMsg">December <br> Total income: ₹{{Session::get('total_income_dec')}} <br> Percentage: ({{Session::get('total_income_dec_per')}})%</span>
                     </div>
                 </div>
 

@@ -4,11 +4,6 @@
 
 @section('page_type',"Employee Registration")
 
-
-
-
-
-
 <!-----------------------link---------------------->
 
 @section('links')
@@ -28,23 +23,9 @@
 </li>
 
 <li class="link_item">
-    <a href="#" class="link" onclick="toggleSubLinkContainer()">
+    <a href="#" class="link" onclick="toggleSubLinkContainer(); return false;">
         <i class="link_icons fas fa-users"></i>
         <span class="link_name"> Employees </span>
-    </a>
-</li>
-
-<li class="link_item">
-    <a href="#" class="link" onclick="toggleSubLinkContainer2()">
-        <i class="link_icons fas fa-procedures"></i>
-        <span class="link_name"> Wards </span>
-    </a>
-</li>
-
-<li class="link_item">
-    <a href="#" class="link" onclick="toggleSubLinkContainer3()">
-        <i class="link_icons fas fa-procedures"></i>
-        <span class="link_name"> Cabins </span>
     </a>
 </li>
 
@@ -87,6 +68,13 @@
 
 </div>
 
+<li class="link_item">
+    <a href="#" class="link" onclick="toggleSubLinkContainer2(); return false;">
+        <i class="link_icons fas fa-bed"></i>
+        <span class="link_name"> Wards </span>
+    </a>
+</li>
+
 <div class="sub_link_item disNone" id="subLinkContainer2">
 
     <li class="link_item">
@@ -119,6 +107,13 @@
 
 </div>
 
+<li class="link_item">
+    <a href="#" class="link" onclick="toggleSubLinkContainer3(); return false;">
+        <i class="link_icons fas fa-door-open"></i>
+        <span class="link_name"> Cabins </span>
+    </a>
+</li>
+
 <div class="sub_link_item disNone" id="subLinkContainer3">
 
     <li class="link_item">
@@ -145,7 +140,7 @@
 </div>
 
 <li class="link_item">
-    <a href="#" class="link" onclick="toggleSubLinkContainer4()">
+    <a href="#" class="link" onclick="toggleSubLinkContainer4(); return false;">
         <i class="link_icons fas fa-vials"></i>
         <span class="link_name"> Tests </span>
     </a>
@@ -211,17 +206,9 @@
     </a>
 </li>
 
-
-
-
 @endsection
 
 <!--------------------link end---------------------->
-
-
-
-
-
 
 <!-----------------------mobile link---------------------->
 
@@ -242,16 +229,9 @@
 
 <!--------------------mobile link end---------------------->
 
-
-
-
-
-
-
 <!-----------------------content---------------------->
 
 @section('content')
-
 
                 <!--admit patients-->
 
@@ -448,20 +428,6 @@
                     </div>
 
                 </form>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 @endsection
 
